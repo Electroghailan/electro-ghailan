@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electro Ghailan | متجر الإلكترونيات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Electro Ghailan">
+            </a>
+
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="nav" id="nav">
+                <a href="#home">الرئيسية</a>
+                <a href="#products">منتجاتنا</a>
+                <a href="#categories">التصنيفات</a>
+                <a href="#contact">اتصل بنا</a>
+            </nav>
+
+            <a href="#products" class="header-btn">تسوق الآن</a>
+
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero" id="home">
+        <div class="container">
+            <img
+                src="images/hero-banner.png"
+                alt="Electro Ghailan - مجموعة من المنتجات الإلكترونية"
+                class="hero-banner"
+            >
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container benefits-grid">
+
+            <div class="benefit">
+                <span>🚚</span>
+                <div>
+                    <h3>التوصيل لجميع المدن</h3>
+                    <p>نوصلو حتى لعندك</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span>💳</span>
+                <div>
+                    <h3>الدفع عند الاستلام</h3>
+                    <p>تسوق بكل راحة</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span>💬</span>
+                <div>
+                    <h3>الطلب عبر واتساب</h3>
+                    <p>تواصل معنا بسهولة</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span>⭐</span>
+                <div>
+                    <h3>منتجات متنوعة</h3>
+                    <p>كل ما تحتاجه في مكان واحد</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products-section" id="products">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>اكتشف تشكيلتنا</span>
+                <h2>منتجاتنا المميزة</h2>
+                <p>اختار المنتج اللي عجبك وطلبو مباشرة عبر واتساب</p>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <p class="products-message">جاري تحميل المنتجات...</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>تسوق بسهولة</span>
+                <h2>تصفح حسب التصنيف</h2>
+                <p>اكتشف مختلف المنتجات الإلكترونية</p>
+            </div>
+
+            <div class="categories-grid">
+
+                <a href="#products" class="category-card">
+                    <span>📱</span>
+                    <h3>الهواتف</h3>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <span>🎧</span>
+                    <h3>الصوتيات</h3>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <span>⌚</span>
+                    <h3>الساعات الذكية</h3>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <span>💻</span>
+                    <h3>الحواسيب</h3>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <span>📷</span>
+                    <h3>كاميرات المراقبة</h3>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <span>🔌</span>
+                    <h3>الإكسسوارات</h3>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+        <div class="container contact-content">
+            <h2>عندك شي سؤال؟</h2>
+            <p>تواصل معنا عبر واتساب، ومرحبا بك في أي وقت.</p>
+            <a href="#" onclick="openWhatsApp(); return false;">
+                تواصل معنا عبر واتساب
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Electro Ghailan - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- Firebase and Store -->
+    <script type="module">
+        import { db } from "./firebase.js";
+
+        import {
+            collection,
+            getDocs
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const WHATSAPP_NUMBER = "212629999112";
+
+        const productsGrid = document.getElementById("productsGrid");
+
+        // طلب منتج عبر واتساب
+        function orderProduct(name, price) {
+            const message =
+                "السلام عليكم، بغيت نطلب هاد المنتج:\n" +
+                "المنتج: " + name + "\n" +
+                "الثمن: " + price;
+
+            const url =
+                "https://wa.me/" +
+                WHATSAPP_NUMBER +
+                "?text=" +
+                encodeURIComponent(message);
+
+            window.open(url, "_blank");
+        }
+
+        // إنشاء بطاقة المنتج
+        function createProductCard(product) {
+            const article = document.createElement("article");
+            article.className = "product-card";
+
+            const imageContainer = document.createElement("div");
+            imageContainer.className = "product-image";
+
+            const image = document.createElement("img");
+            image.src = product.imageUrl || "images/logo.png";
+            image.alt = product.name || "منتج إلكتروني";
+            image.loading = "lazy";
+
+            image.onerror = () => {
+                image.src = "images/logo.png";
+            };
+
+            imageContainer.appendChild(image);
+
+            const info = document.createElement("div");
+            info.className = "product-info";
+
+            const name = document.createElement("h3");
+            name.textContent = product.name || "منتج إلكتروني";
+
+            const price = document.createElement("p");
+            price.className = "price";
+            price.textContent = `${product.price ?? 0} DH`;
+
+            const button = document.createElement("button");
+            button.textContent = "اطلب عبر واتساب";
+
+            button.addEventListener("click", () => {
+                orderProduct(product.name, `${product.price ?? 0} DH`);
+            });
+
+            info.append(name, price, button);
+
+            article.append(imageContainer, info);
+
+            return article;
+        }
+
+        // تحميل المنتجات من Firestore
+        async function loadStoreProducts() {
+            productsGrid.innerHTML =
+                '<p class="products-message">جاري تحميل المنتجات...</p>';
+
+            try {
+                const snapshot = await getDocs(collection(db, "products"));
+
+                const products = snapshot.docs
+                    .map(item => ({
+                        id: item.id,
+                        ...item.data()
+                    }))
+                    .filter(product => product.active === true);
+
+                if (products.length === 0) {
+                    productsGrid.innerHTML =
+                        '<p class="products-message">لا توجد منتجات متاحة حالياً. ترقبوا جديدنا قريباً!</p>';
+                    return;
+                }
+
+                productsGrid.innerHTML = "";
+
+                products.forEach(product => {
+                    productsGrid.appendChild(createProductCard(product));
+                });
+
+            } catch (error) {
+                console.error("Products loading error:", error);
+
+                productsGrid.innerHTML =
+                    '<p class="products-message">تعذر تحميل المنتجات حالياً. المرجو المحاولة لاحقاً.</p>';
+            }
+        }
+
+        // واتساب
+        window.openWhatsApp = function () {
+            window.open(
+                "https://wa.me/" + WHATSAPP_NUMBER,
+                "_blank"
+            );
+        };
+
+        // تحميل المنتجات
+        loadStoreProducts();
+    </script>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("nav").classList.toggle("active");
+        }
+    </script>
+
+</body>
+</html>

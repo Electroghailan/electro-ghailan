@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | Electro Ghailan</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Electro Ghailan</h1>
+    <span>لوحة التحكم</span>
+  </header>
+
+  <main class="container">
+
+    <section id="loginSection" class="panel login-panel">
+      <h2>تسجيل دخول المدير</h2>
+      <p>هذه الصفحة مخصصة لإدارة المتجر.</p>
+
+      <form id="loginForm">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" type="email" required placeholder="أدخل Gmail ديالك">
+
+        <label for="password">كلمة المرور</label>
+        <input id="password" type="password" required placeholder="كلمة المرور">
+
+        <button type="submit">دخول</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+    </section>
+
+    <section id="dashboardSection" hidden>
+
+      <div class="welcome panel">
+        <div>
+          <h2>مرحبا بك في لوحة التحكم 👋</h2>
+          <p>من هنا تقدر تسير منتجات المتجر ديالك.</p>
+        </div>
+        <button id="logoutButton" class="logout-button">تسجيل الخروج</button>
+      </div>
+
+      <section class="panel">
+        <h2 id="formTitle">إضافة منتج جديد</h2>
+
+        <form id="productForm">
+          <input type="hidden" id="productId">
+
+          <label for="productName">اسم المنتج</label>
+          <input id="productName" type="text" required placeholder="مثلاً: سماعات بلوتوث">
+
+          <label for="productPrice">الثمن بالدرهم (DH)</label>
+          <input id="productPrice" type="number" min="0" step="0.01" required placeholder="مثلاً: 150">
+
+          <label for="productCategory">الصنف</label>
+          <input id="productCategory" type="text" placeholder="مثلاً: سماعات">
+
+          <label for="productDescription">وصف المنتج</label>
+          <textarea id="productDescription" rows="3" placeholder="معلومات عن المنتج"></textarea>
+
+          <label for="productImage">رابط صورة المنتج (اختياري)</label>
+          <input id="productImage" type="url" placeholder="https://example.com/image.jpg">
+
+          <label class="checkbox-label">
+            <input id="productActive" type="checkbox" checked>
+            إظهار المنتج في المتجر
+          </label>
+
+          <div class="form-buttons">
+            <button type="submit" id="saveButton">حفظ المنتج</button>
+            <button type="button" id="cancelEditButton" class="secondary-button" hidden>إلغاء التعديل</button>
+          </div>
+
+          <p id="productMessage" class="message"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>المنتجات الموجودة</h2>
+        <p class="hint">المنتجات اللي كتضيف هنا غادي تتخزن في قاعدة البيانات.</p>
+        <div id="productsList">
+          <p>جاري تحميل المنتجات...</p>
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
